@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./RippleDistortion.css">
 <style>
 :root{--bg:#FDF8F3;--ink:#1C1A17;--ink2:#31302C;--mut:#7E7D76;--mut2:#545350;--line:#C6C5C1;--grey:#A3A09B;--sand:#CFC5B4;--taupe:#A39988;--brown:#291C0F;--cover:#291C0F;--card:#1C1A17;--cardtx:#FDF8F3;--f:'Open Sans','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,10 +57,22 @@ a{color:inherit;text-decoration:none}
 .tag h2{font-size:clamp(20px,3vw,34px);font-weight:900;line-height:1.08;letter-spacing:-.025em;text-transform:uppercase;min-height:2.2em}
 .tag h2{color:var(--ink2)}.tag a{pointer-events:auto;display:inline-block;margin-top:22px;background:var(--brown);color:var(--cardtx);font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:13px 26px;border-radius:6px}
 /* statement */
-#statement{background:var(--ink2);color:var(--bg);position:relative;padding:22vh 3vw 26vh;min-height:130vh}
-.big{max-width:940px;margin:0 auto;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.08;letter-spacing:-.03em;font-size:clamp(26px,4.6vw,64px)}
+#statement{background:var(--ink2);color:var(--bg);position:relative;padding:16vh 3vw 18vh;min-height:110vh}
+.big{max-width:780px;margin:0 auto;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.12;letter-spacing:-.03em;font-size:clamp(20px,3vw,42px)}
 .big span{opacity:.16;transition:opacity .25s linear;display:inline-block;margin-right:.22em}
 .big span.on{opacity:1}.big span:nth-child(3n+1).on{color:var(--sand)}.big span:nth-child(5n).on{color:var(--taupe)}
+.moments-head{margin:11vh 0 28px;text-align:left;font-size:clamp(20px,2.4vw,32px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;color:var(--bg);display:flex;align-items:center;gap:10px}
+.moments-head::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--taupe);display:block;flex:0 0 auto}
+.moments-carousel{position:relative;overflow:hidden;padding:24px 0 36px;margin:0 -3vw;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.moments-track{display:flex;gap:20px;width:max-content;padding:0 3vw;animation:moments-scroll 34s linear infinite}
+.moments-carousel:hover .moments-track{animation-play-state:paused}
+@keyframes moments-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.moment-card{flex:0 0 auto;width:clamp(260px,25vw,330px);height:196px;border-radius:10px;padding:22px 24px;background:rgba(253,248,243,.05);border:1px solid rgba(207,197,180,.22);display:flex;flex-direction:column;justify-content:space-between;transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .42s cubic-bezier(.16,1,.3,1),border-color .3s,background .3s;will-change:transform}
+.moment-card:hover{transform:translateY(-14px) scale(1.02);box-shadow:0 24px 44px rgba(0,0,0,.42);border-color:var(--sand);background:rgba(253,248,243,.1)}
+.moment-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
+.moment-card h3{font-size:18px;font-weight:800;line-height:1.22;letter-spacing:-.02em;color:var(--bg);margin-top:8px}
+.moment-card p{font-size:12px;line-height:1.5;color:var(--line)}
+@media (prefers-reduced-motion:reduce){.moments-track{animation:none}.moments-carousel{overflow-x:auto}}
 .about{margin:12vh 0 0 auto;width:min(380px,100%);font-size:13px;line-height:1.65;color:var(--line)}
 .about p+p{margin-top:16px}
 .about nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -80,6 +93,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<div id="ripple-cursor" class="ripple-distortion" aria-hidden="true"></div>
 <div id="curtain"></div>
 <div id="page">
 <header class="nav" id="nav">
@@ -106,10 +120,50 @@ a{color:inherit;text-decoration:none}
 
 <section id="statement">
   <p class="big" id="big">I’m dedicated to turning data and ideas into unique, thoughtful, and impactful digital experiences. My work speaks louder than words—explore the results.</p>
-  <div class="about">
-    <p>I’m a third-year B.Tech student in Artificial Intelligence and Data Science at Kalasalingam Academy of Research and Education, and Secretary of the college ACM Student Chapter.</p>
-    <p>I build web products and AI systems, from clinical decision support to healthcare platforms.</p>
-    <nav><a href="https://www.linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Rishitha7272" target="_blank" rel="noopener">GitHub</a><a href="mailto:tedlapallirishitha@gmail.com">Email</a><a href="tel:+917671868323">Call</a></nav>
+  <h2 class="moments-head">Proud moments</h2>
+  <div class="moments-carousel" aria-label="Proud moments carousel">
+    <div class="moments-track">
+      <article class="moment-card">
+        <div><span class="moment-tag">Leadership</span><h3>ACM Student Chapter Secretary</h3></div>
+        <p>Leading student tech initiatives, workshops, and community events at KARE.</p>
+      </article>
+      <article class="moment-card">
+        <div><span class="moment-tag">Academics</span><h3>9.6+ Academic CGPA</h3></div>
+        <p>Consistent academic excellence in B.Tech AI &amp; Data Science.</p>
+      </article>
+      <article class="moment-card">
+        <div><span class="moment-tag">Healthcare AI</span><h3>Clinical Decision Support</h3></div>
+        <p>Built intelligent AI systems designed to assist clinical workflows.</p>
+      </article>
+      <article class="moment-card">
+        <div><span class="moment-tag">Engineering</span><h3>6+ Projects Launched</h3></div>
+        <p>Shipped full-stack web products and data-driven AI applications.</p>
+      </article>
+      <article class="moment-card">
+        <div><span class="moment-tag">Platforms</span><h3>Healthcare Web Platforms</h3></div>
+        <p>Designed accessible digital experiences for real-world healthcare needs.</p>
+      </article>
+      <article class="moment-card" aria-hidden="true">
+        <div><span class="moment-tag">Leadership</span><h3>ACM Student Chapter Secretary</h3></div>
+        <p>Leading student tech initiatives, workshops, and community events at KARE.</p>
+      </article>
+      <article class="moment-card" aria-hidden="true">
+        <div><span class="moment-tag">Academics</span><h3>9.6+ Academic CGPA</h3></div>
+        <p>Consistent academic excellence in B.Tech AI &amp; Data Science.</p>
+      </article>
+      <article class="moment-card" aria-hidden="true">
+        <div><span class="moment-tag">Healthcare AI</span><h3>Clinical Decision Support</h3></div>
+        <p>Built intelligent AI systems designed to assist clinical workflows.</p>
+      </article>
+      <article class="moment-card" aria-hidden="true">
+        <div><span class="moment-tag">Engineering</span><h3>6+ Projects Launched</h3></div>
+        <p>Shipped full-stack web products and data-driven AI applications.</p>
+      </article>
+      <article class="moment-card" aria-hidden="true">
+        <div><span class="moment-tag">Platforms</span><h3>Healthcare Web Platforms</h3></div>
+        <p>Designed accessible digital experiences for real-world healthcare needs.</p>
+      </article>
+    </div>
   </div>
 </section>
 </div>
@@ -171,6 +225,33 @@ up.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'s
 tick();
 if(document.readyState==='complete')intro();else addEventListener('load',intro);
 })();
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "ogl": "./node_modules/ogl/src/index.js"
+  }
+}
+</script>
+<script type="module">
+import { initRippleDistortion } from './RippleDistortion.js';
+
+initRippleDistortion(document.getElementById('ripple-cursor'), {
+  brushSize: 150,
+  strength: 0.2,
+  swirl: 1,
+  rings: 4,
+  spread: 5,
+  fade: 3,
+  spacing: 15,
+  dispersion: 0,
+  glint: 0,
+  highlightColor: '#ffffff',
+  trigger: 'hover',
+  clickStrength: 2,
+  quality: 'low',
+  enabled: true
+});
 </script>
 </body>
 </html>
