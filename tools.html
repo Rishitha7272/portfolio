@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Tools — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#302F2B; --text:#FBF8F4; --muted:#A29F99; --line:#55544F;
+  --cream:#FBF8F4; --ink:#302F2B;
+  --chip:#3A3935; --glow:rgba(251,248,244,.38);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:"Open Sans",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:72px 24px}
+.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:54ch;line-height:1.6}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);cursor:pointer;font:600 .82rem "Open Sans",system-ui,sans-serif;padding:8px 15px;border-radius:999px;background:var(--chip);color:var(--text);transition:background .25s,color .25s,transform .2s}
+.chip i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.chip[aria-pressed="true"] i{outline:1.5px solid var(--ink)}
+.frame{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{aspect-ratio:1;position:relative;border:1px solid rgba(251,248,244,.08);cursor:pointer;border-radius:13px;background:var(--b);color:var(--bt);font-family:"Open Sans",system-ui,sans-serif;text-align:left;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .4s,filter .4s,box-shadow .35s,transform .25s}
+.tile .n{font-size:.56rem;opacity:.6;letter-spacing:.06em;font-weight:600}
+.tile .s{font:700 clamp(1rem,2vw,1.5rem)/1 "Open Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.tile .nm{font-size:.66rem;font-weight:600;line-height:1.2;opacity:.9;overflow-wrap:anywhere}
+.tile:hover{transform:translateY(-2px)}
+.grid.filtering .tile{opacity:.22;filter:saturate(0)}
+.grid.filtering .tile.glow{opacity:1;filter:none;box-shadow:0 0 0 1.5px var(--cream),0 0 24px var(--glow);transform:translateY(-3px)}
+.tile.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cream)}
+.tile:focus-visible,.chip:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.stage{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:380px;justify-content:center}
+.stage .in{display:flex;flex-direction:column;align-items:center;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hex{width:170px;height:190px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(145deg,var(--b),color-mix(in srgb,var(--b) 60%,#7E7D77));color:var(--bt);display:grid;place-items:center;font:700 3.2rem "Open Sans",system-ui,sans-serif;letter-spacing:-.03em;animation:float 4.5s ease-in-out infinite;margin-bottom:22px}
+.hex span{display:grid;place-items:center;width:78%;height:78%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:color-mix(in srgb,var(--b) 80%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bt) 25%,transparent)}
+.num{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stage h3{font:400 2.1rem "DM Serif Display",Georgia,serif;margin:0 0 6px}
+.tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:4px 0 14px;color:var(--muted)}
+.stage p{margin:0;line-height:1.65;color:var(--muted);max-width:36ch}
+@media (prefers-reduced-motion: reduce){.hex,.stage .in{animation:none}}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:28px}.stage{min-height:0}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(4,1fr);gap:8px}.frame{padding:12px}.tile .n{display:none}.tile .nm{font-size:.58rem}}
+</style>
+</head>
+<body>
+<section class="wrap">
+  <p class="eyebrow">Toolkit</p>
+  <h2>Tools I build with</h2>
+  <p class="sub">Twenty-four tools in four families. Pick a family to light it up, then tap a tile to meet the tool.</p>
+  <div class="layout">
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Filter tools by family"></div>
+      <div class="frame"><div class="grid" id="grid"></div></div>
+    </div>
+    <aside class="stage" id="stage" aria-live="polite"></aside>
+  </div>
+</section>
+<script>
+const FIELDS=[["all","All","#FBF8F4"],["web","Web Dev","#FBF8F4"],["ai","AI / ML","#CDC3B4"],["ds","Data Science","#A09685"],["devops","DevOps","#7E7D77"]];
+const label=Object.fromEntries(FIELDS.map(f=>[f[0],f[1]]));
+/* Swap the symbol text for an inline SVG/img per tool when you have real logos */
+const TOOLS=[
+ ["React","Re","web","A component-based UI library for building fast, interactive front ends."],
+ ["TensorFlow","Tf","ai","My go-to framework for training and deploying deep learning models."],
+ ["Pandas","Pd","ds","Cleaning, reshaping and exploring tabular data before any modelling starts."],
+ ["Git","Gt","devops","Version control for every project, from solo experiments to team work."],
+ ["Node.js","No","web","JavaScript on the server for APIs and tooling."],
+ ["PyTorch","Pt","ai","Flexible, research-style deep learning with dynamic graphs."],
+ ["NumPy","Np","ds","Fast array maths underneath nearly everything I do in Python."],
+ ["GitHub","Gh","devops","Hosting, code review and project collaboration."],
+ ["Flask","Fl","web","Lightweight Python backend for web apps and model-serving endpoints."],
+ ["OpenCV","Cv","ai","Computer vision for detection, tracking and face recognition pipelines."],
+ ["Matplotlib","Mp","ds","Charts and plots that turn raw numbers into something readable."],
+ ["Docker","Dk","devops","Containers, so projects run the same on every machine."],
+ ["Tailwind CSS","Tw","web","Utility-first styling for building clean layouts quickly."],
+ ["Scikit-learn","Sk","ai","Classical ML: preprocessing, models and evaluation in one toolkit."],
+ ["Jupyter","Jp","ds","Notebooks for experiments, analysis and sharing results."],
+ ["Linux","Lx","devops","Command line, shells and servers, where most deployments live."],
+ ["JavaScript","Js","web","The language of the browser, behind every interaction here."],
+ ["Keras","Ks","ai","A high-level API for prototyping neural networks quickly."],
+ ["Python","Py","ds","My main language for data work, ML and automation."],
+ ["Vercel","Vc","devops","One-step deployment and hosting for front-end projects."],
+ ["HTML / CSS","Hc","web","The structure and styling behind every page I build."],
+ ["Hugging Face","Hf","ai","Pretrained models and datasets to start from instead of from scratch."],
+ ["SQL","Sq","ds","Querying and shaping data straight from relational databases."],
+ ["Postman","Pm","devops","Designing, testing and documenting APIs."]
+];
+const COLS=6,ROWS=4,TOP=[75,74,69],BOT=[239,233,223];
+function tone(i){
+  const p=(Math.floor(i/COLS)+(i%COLS)/COLS)/(ROWS-1+(COLS-1)/COLS);
+  const c=TOP.map((v,k)=>Math.round(v+(BOT[k]-v)*p));
+  const lum=.299*c[0]+.587*c[1]+.114*c[2];
+  return {b:"rgb("+c.join(",")+")",bt:lum>150?"#302F2B":"#FBF8F4"};
+}
+let filter="all",selected=0;
+const grid=document.getElementById("grid"),stage=document.getElementById("stage"),chips=document.getElementById("chips");
+const pad=n=>String(n+1).padStart(2,"0");
+FIELDS.forEach(([k,n,c])=>{
+  const b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",k==="all");
+  b.style.setProperty("--c",c);b.innerHTML="<i></i>"+n;
+  b.onclick=()=>{filter=k;[...chips.children].forEach((x,i)=>x.setAttribute("aria-pressed",FIELDS[i][0]===k));paint()};
+  chips.appendChild(b);
+});
+TOOLS.forEach((t,i)=>{
+  const b=document.createElement("button"),c=tone(i);b.className="tile";b.setAttribute("aria-label",t[0]);
+  b.style.setProperty("--b",c.b);b.style.setProperty("--bt",c.bt);
+  b.innerHTML='<span class="n">'+pad(i)+'</span><span class="s">'+t[1]+'</span><span class="nm">'+t[0]+'</span>';
+  b.onclick=()=>{selected=i;paint();show(i)};
+  b.onmouseenter=()=>show(i);
+  b.onmouseleave=()=>show(selected);
+  grid.appendChild(b);
+});
+function paint(){
+  grid.classList.toggle("filtering",filter!=="all");
+  [...grid.children].forEach((b,i)=>{
+    b.classList.toggle("glow",filter!=="all"&&TOOLS[i][2]===filter);
+    b.classList.toggle("sel",selected===i);
+  });
+}
+function show(i){
+  const t=TOOLS[i],c=tone(i);
+  stage.innerHTML='<div class="in" style="--b:'+c.b+';--bt:'+c.bt+'"><div class="hex"><span>'+t[1]+'</span></div><div class="num">No. '+pad(i)+'</div><h3>'+t[0]+'</h3><span class="tag">'+label[t[2]]+'</span><p>'+t[3]+'</p></div>';
+}
+paint();show(0);
+</script>
+</body>
+</html>

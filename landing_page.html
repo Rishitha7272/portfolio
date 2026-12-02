@@ -7,7 +7,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./RippleDistortion.css">
 <link rel="stylesheet" href="./projects.css">
 <style>
@@ -88,7 +88,7 @@ a{color:inherit;text-decoration:none}
 .big span.on{opacity:1}.big span:nth-child(3n+1).on{color:var(--sand)}.big span:nth-child(5n).on{color:var(--taupe)}
 .moments-eyebrow{margin:10vh 0 6px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
 .moments-head{margin:0 0 26px;text-align:left;font-size:clamp(26px,3.2vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--bg)}
-.moments-head em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:var(--sand)}
+.moments-head em{font-family:var(--f);font-style:italic;font-weight:400;color:var(--sand)}
 .moments-carousel{position:relative;overflow:hidden;padding:24px 0 38px;margin:0 -3vw;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
 .moments-track{display:flex;gap:22px;width:max-content;padding:0 3vw;animation:moments-scroll 36s linear infinite}
 .moments-carousel:hover .moments-track{animation-play-state:paused}
@@ -112,7 +112,7 @@ a{color:inherit;text-decoration:none}
 .skills-grid{display:grid;grid-template-columns:minmax(260px,.72fr) 1.65fr;gap:clamp(24px,4vw,56px);align-items:start}
 .skills-left{position:sticky;top:18vh}
 .skills-head{font-size:clamp(38px,5.4vw,78px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
-.skills-head em{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:var(--taupe)}
+.skills-head em{display:block;font-family:var(--f);font-style:italic;font-weight:400;color:var(--taupe)}
 .skills-desc{margin-top:22px;font-size:clamp(14px,1.25vw,17px);line-height:1.65;color:var(--mut2);max-width:34ch}
 .skills-list{border-top:1px solid var(--line)}
 .skill-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;border-bottom:1px solid var(--line);border-radius:10px;cursor:default;transition:background .35s cubic-bezier(.16,1,.3,1),color .35s,transform .38s cubic-bezier(.16,1,.3,1),border-color .35s;will-change:transform}
@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}
 .skill-row.is-active .skill-lvl{color:var(--taupe)}
 @media (max-width:860px){.skills-grid{grid-template-columns:1fr}.skills-left{position:static}}
 /* academic journey */
-#journey{position:relative;background:var(--ink2);color:var(--bg);--j-line:#D8D2C6;border-radius:clamp(24px,3.2vw,44px) clamp(24px,3.2vw,44px) 0 0;overflow-x:clip}
+#journey{position:relative;background:#1D1A15;color:var(--bg);--j-line:#D8D2C6;border-radius:clamp(24px,3.2vw,44px) clamp(24px,3.2vw,44px) 0 0;overflow-x:clip}
 .j-header{padding:8vh 3vw 2vh;opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .j-header.in{opacity:1;transform:none}
 .j-header .moments-eyebrow{margin:0 0 6px}
@@ -166,6 +166,45 @@ a{color:inherit;text-decoration:none}
 @keyframes j-pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .j-hint{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--sand);pointer-events:none;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.j-header{opacity:1;transform:none}.j-spark b,.j-spark::before,.j-spark::after{animation:none}.j-hint{display:none}}
+/* tools */
+#tools{position:relative;background:var(--bg)}
+.t-shell{background:var(--bg);color:var(--ink);min-height:100vh;padding:14vh 3vw 16vh;display:flex;align-items:center}
+.t-wrap{width:100%;margin:0 auto}
+.t-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:8px}
+.t-head{font-size:clamp(34px,4.4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.03;color:var(--ink);margin-bottom:14px}
+.t-head em{font-family:var(--f);font-style:italic;font-weight:400;color:var(--brown)}
+.t-sub{color:var(--mut2);font-size:clamp(14px,1.15vw,17px);line-height:1.65;max-width:62ch;margin-bottom:34px}
+.t-layout{display:grid;grid-template-columns:2.25fr .85fr;gap:clamp(28px,3.5vw,56px);align-items:center}
+.t-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.t-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(41,28,15,.22);cursor:pointer;font:700 13px var(--f);padding:10px 18px;border-radius:999px;background:rgba(207,197,180,.35);color:var(--ink);transition:background .25s,color .25s,transform .2s,border-color .25s}
+.t-chip i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.t-chip:hover{transform:translateY(-1px);border-color:var(--brown)}
+.t-chip[aria-pressed="true"]{background:var(--brown);color:var(--bg);border-color:var(--brown)}
+.t-chip[aria-pressed="true"] i{outline:1.5px solid var(--bg)}
+.t-frame{background:rgba(207,197,180,.24);border:1px solid rgba(41,28,15,.16);border-radius:26px;padding:26px}
+.t-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:12px}
+.t-tile{aspect-ratio:1;position:relative;border:1px solid rgba(41,28,15,.12);cursor:pointer;border-radius:12px;background:var(--b);color:var(--bt);font-family:var(--f);text-align:left;padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s,filter .35s,box-shadow .35s,transform .25s}
+.t-tile .n{font-size:8.5px;opacity:.62;letter-spacing:.06em;font-weight:700}
+.t-tile .s{font:800 clamp(14px,1.55vw,21px)/1 var(--f);letter-spacing:-.02em}
+.t-tile .nm{font-size:9.5px;font-weight:600;line-height:1.18;opacity:.92;overflow-wrap:anywhere}
+.t-tile:hover{transform:translateY(-2px)}
+.t-grid.filtering .t-tile{opacity:.22;filter:saturate(0)}
+.t-grid.filtering .t-tile.glow{opacity:1;filter:none;box-shadow:0 0 0 2px var(--brown),0 0 20px rgba(41,28,15,.26);transform:translateY(-3px)}
+.t-tile.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--brown)}
+.t-tile:focus-visible,.t-chip:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.t-stage{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:360px;justify-content:center}
+.t-stage .in{display:flex;flex-direction:column;align-items:center;animation:t-rise .4s ease both}
+@keyframes t-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.t-hex{width:196px;height:220px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(145deg,var(--b),color-mix(in srgb,var(--b) 60%,var(--taupe)));color:var(--bt);display:grid;place-items:center;font:800 56px var(--f);letter-spacing:-.03em;animation:t-float 4.5s ease-in-out infinite;margin-bottom:24px}
+.t-hex span{display:grid;place-items:center;width:78%;height:78%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:color-mix(in srgb,var(--b) 82%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bt) 25%,transparent)}
+.t-num{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:6px}
+.t-stage h3{font:800 clamp(28px,2.8vw,40px)/1.1 var(--f);letter-spacing:-.025em;color:var(--ink);margin-bottom:8px}
+.t-tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(41,28,15,.26);border-radius:999px;padding:5px 14px;margin:4px 0 16px;color:var(--brown)}
+.t-stage p{font-size:15px;line-height:1.65;color:var(--mut2);max-width:34ch}
+@media (prefers-reduced-motion:reduce){.t-hex,.t-stage .in{animation:none}}
+@media (max-width:980px){.t-layout{grid-template-columns:1fr;gap:28px}.t-stage{min-height:0}.t-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.t-grid{grid-template-columns:repeat(4,1fr);gap:8px}.t-frame{padding:12px}.t-tile .n{display:none}.t-tile .nm{font-size:9px}}
 .about{margin:12vh 0 0 auto;width:min(380px,100%);font-size:13px;line-height:1.65;color:var(--line)}
 .about p+p{margin-top:16px}
 .about nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -208,7 +247,8 @@ a{color:inherit;text-decoration:none}
     <li><a href="#proud-moments"><span>03</span>Proud moments</a></li>
     <li><a href="#skills"><span>04</span>Skills</a></li>
     <li><a href="#journey"><span>05</span>Academic journey</a></li>
-    <li><a href="#projects"><span>06</span>Projects</a></li>
+    <li><a href="#tools"><span>06</span>Tools</a></li>
+    <li><a href="#projects"><span>07</span>Projects</a></li>
   </ul>
   <div class="menu-foot">
     <span>Rishitha Tedlapalli · AI &amp; Data Science</span>
@@ -404,6 +444,23 @@ a{color:inherit;text-decoration:none}
       <div class="j-helix" id="jHelix"></div>
       <div class="j-spark" id="jSpark"><b></b><span id="jYr">2021</span></div>
       <p class="j-hint" id="jHint">Scroll to explore</p>
+    </div>
+  </div>
+</section>
+
+<section id="tools" aria-label="Tools">
+  <div class="t-shell">
+    <div class="t-wrap">
+      <p class="t-eyebrow">Toolkit</p>
+      <h2 class="t-head">Tools I <em>build with.</em></h2>
+      <p class="t-sub">Thirty-six tools across four families. Pick a family to light it up, then hover or tap a tile to inspect it.</p>
+      <div class="t-layout">
+        <div>
+          <div class="t-chips" id="tChips" role="group" aria-label="Filter tools by family"></div>
+          <div class="t-frame"><div class="t-grid" id="tGrid"></div></div>
+        </div>
+        <aside class="t-stage" id="tStage" aria-live="polite"></aside>
+      </div>
     </div>
   </div>
 </section>
@@ -657,6 +714,89 @@ tick();
  addEventListener('resize',function(){layout();readScroll()});
  layout();readScroll();current=target;
  requestAnimationFrame(render);
+})();
+// tools periodic grid
+(function(){
+ var grid=$('#tGrid'),stage=$('#tStage'),chips=$('#tChips');
+ if(!grid||!stage||!chips)return;
+ var FIELDS=[['all','All','#FDF8F3'],['web','Web Dev','#FDF8F3'],['ai','AI / ML','#CFC5B4'],['ds','Data Science','#A39988'],['devops','DevOps','#7E7D76']];
+ var label={};FIELDS.forEach(function(f){label[f[0]]=f[1]});
+ var TOOLS=[
+  ['React','Re','web','A component-based UI library for building fast, interactive front ends.'],
+  ['TensorFlow','Tf','ai','My go-to framework for training and deploying deep learning models.'],
+  ['Pandas','Pd','ds','Cleaning, reshaping and exploring tabular data before any modelling starts.'],
+  ['Git','Gt','devops','Version control for every project, from solo experiments to team work.'],
+  ['Node.js','No','web','JavaScript on the server for APIs and tooling.'],
+  ['PyTorch','Pt','ai','Flexible, research-style deep learning with dynamic graphs.'],
+  ['NumPy','Np','ds','Fast array maths underneath nearly everything I do in Python.'],
+  ['GitHub','Gh','devops','Hosting, code review and project collaboration.'],
+  ['Flask','Fl','web','Lightweight Python backend for web apps and model-serving endpoints.'],
+  ['OpenCV','Cv','ai','Computer vision for detection, tracking and face recognition pipelines.'],
+  ['Matplotlib','Mp','ds','Charts and plots that turn raw numbers into something readable.'],
+  ['Docker','Dk','devops','Containers, so projects run the same on every machine.'],
+  ['Tailwind CSS','Tw','web','Utility-first styling for building clean layouts quickly.'],
+  ['Scikit-learn','Sk','ai','Classical ML: preprocessing, models and evaluation in one toolkit.'],
+  ['Jupyter','Jp','ds','Notebooks for experiments, analysis and sharing results.'],
+  ['Linux','Lx','devops','Command line, shells and servers, where most deployments live.'],
+  ['JavaScript','Js','web','The language of the browser, behind every interaction here.'],
+  ['Keras','Ks','ai','A high-level API for prototyping neural networks quickly.'],
+  ['Python','Py','ds','My main language for data work, ML and automation.'],
+  ['Vercel','Vc','devops','One-step deployment and hosting for front-end projects.'],
+  ['HTML / CSS','Hc','web','The structure and styling behind every page I build.'],
+  ['Hugging Face','Hf','ai','Pretrained models and datasets to start from instead of from scratch.'],
+  ['SQL','Sq','ds','Querying and shaping data straight from relational databases.'],
+  ['Postman','Pm','devops','Designing, testing and documenting APIs.'],
+  ['TypeScript','Ts','web','Type-safe JavaScript for scalable, maintainable web apps.'],
+  ['LangChain','Lc','ai','Orchestrating LLM chains, RAG pipelines and agent workflows.'],
+  ['Seaborn','Sb','ds','Statistical visualizations that uncover patterns in complex data.'],
+  ['AWS','Aw','devops','Cloud compute, storage and scalable infrastructure on Amazon Web Services.'],
+  ['Next.js','Nx','web','Full-stack React framework with routing, SSR and fast builds.'],
+  ['FAISS','Fs','ai','Fast vector similarity search for semantic retrieval and RAG.'],
+  ['Spark','Sp','ds','Distributed big data processing for large-scale analytics.'],
+  ['Kubernetes','K8','devops','Container orchestration for resilient, automated deployments.'],
+  ['FastAPI','Fa','web','High-performance Python APIs with automatic schema validation.'],
+  ['XGBoost','Xg','ai','Gradient-boosted trees for high-accuracy tabular ML tasks.'],
+  ['Plotly','Pl','ds','Interactive, browser-ready charts and analytics dashboards.'],
+  ['CI/CD','Ci','devops','Automated testing and deployment pipelines on every commit.']
+ ];
+ var COLS=9,ROWS=4,TOP=[41,28,15],BOT=[253,248,243];
+ function tone(i){
+  var p=(Math.floor(i/COLS)+(i%COLS)/COLS)/(ROWS-1+(COLS-1)/COLS);
+  var c=TOP.map(function(v,k){return Math.round(v+(BOT[k]-v)*p)});
+  var lum=.299*c[0]+.587*c[1]+.114*c[2];
+  return{b:'rgb('+c.join(',')+')',bt:lum>150?'#1C1A17':'#FDF8F3'};
+ }
+ var filter='all',selected=0;
+ function pad(n){return String(n+1).padStart(2,'0')}
+ function paint(){
+  grid.classList.toggle('filtering',filter!=='all');
+  Array.prototype.forEach.call(grid.children,function(b,i){
+   b.classList.toggle('glow',filter!=='all'&&TOOLS[i][2]===filter);
+   b.classList.toggle('sel',selected===i);
+  });
+ }
+ function show(i){
+  var t=TOOLS[i],c=tone(i);
+  stage.innerHTML='<div class="in" style="--b:'+c.b+';--bt:'+c.bt+'"><div class="t-hex"><span>'+t[1]+'</span></div><div class="t-num">No. '+pad(i)+'</div><h3>'+t[0]+'</h3><span class="t-tag">'+label[t[2]]+'</span><p>'+t[3]+'</p></div>';
+ }
+ FIELDS.forEach(function(f){
+  var k=f[0],n=f[1],col=f[2],b=document.createElement('button');
+  b.type='button';b.className='t-chip';b.setAttribute('aria-pressed',k==='all'?'true':'false');
+  b.style.setProperty('--c',col);b.innerHTML='<i></i>'+n;
+  b.onclick=function(){filter=k;Array.prototype.forEach.call(chips.children,function(x,i){x.setAttribute('aria-pressed',FIELDS[i][0]===k?'true':'false')});paint()};
+  chips.appendChild(b);
+ });
+ TOOLS.forEach(function(t,i){
+  var b=document.createElement('button'),c=tone(i);
+  b.type='button';b.className='t-tile';b.setAttribute('aria-label',t[0]);
+  b.style.setProperty('--b',c.b);b.style.setProperty('--bt',c.bt);
+  b.innerHTML='<span class="n">'+pad(i)+'</span><span class="s">'+t[1]+'</span><span class="nm">'+t[0]+'</span>';
+  b.onclick=function(){selected=i;paint();show(i)};
+  b.onmouseenter=function(){show(i)};
+  b.onmouseleave=function(){show(selected)};
+  grid.appendChild(b);
+ });
+ paint();show(0);
 })();
 if(document.readyState==='complete')intro();else addEventListener('load',intro);
 })();
