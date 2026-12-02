@@ -7,7 +7,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./RippleDistortion.css">
 <style>
 :root{--bg:#FDF8F3;--ink:#1C1A17;--ink2:#31302C;--mut:#7E7D76;--mut2:#545350;--line:#C6C5C1;--grey:#A3A09B;--sand:#CFC5B4;--taupe:#A39988;--brown:#291C0F;--cover:#291C0F;--card:#1C1A17;--cardtx:#FDF8F3;--f:'Open Sans','Helvetica Neue',Arial,sans-serif}
@@ -66,7 +66,7 @@ a{color:inherit;text-decoration:none}
 .tag h2{font-size:clamp(20px,3vw,34px);font-weight:900;line-height:1.08;letter-spacing:-.025em;text-transform:uppercase;min-height:2.2em}
 .tag h2{color:var(--ink2)}.tag .mag-wrap{display:inline-block;margin-top:22px;pointer-events:auto;will-change:transform}.tag a{pointer-events:auto;display:inline-flex;align-items:center;background:var(--brown);color:var(--cardtx);font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:13px 26px;border-radius:6px;transition:background .2s}.tag a:hover{background:var(--ink)}.tag .mag-inner{display:inline-block;will-change:transform}
 /* statement */
-#statement{background:var(--ink2);color:var(--bg);position:relative;padding:16vh 3vw 18vh;min-height:110vh}
+#statement{background:var(--ink2);color:var(--bg);position:relative;padding:16vh 3vw 10vh;min-height:95vh}
 .big{max-width:780px;margin:0 auto;text-align:center;font-weight:900;text-transform:uppercase;line-height:1.12;letter-spacing:-.03em;font-size:clamp(20px,3vw,42px)}
 .big span{opacity:.16;transition:opacity .25s linear;display:inline-block;margin-right:.22em}
 .big span.on{opacity:1}.big span:nth-child(3n+1).on{color:var(--sand)}.big span:nth-child(5n).on{color:var(--taupe)}
@@ -91,6 +91,65 @@ a{color:inherit;text-decoration:none}
 .moment-info p{margin-top:6px;font-size:11.5px;line-height:1.42;color:var(--mut2);max-width:210px}
 .moment-stat{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-.04em;line-height:.92;color:var(--brown);flex:0 0 auto}
 @media (prefers-reduced-motion:reduce){.moments-track{animation:none}.moments-carousel{overflow-x:auto}}
+/* skills */
+#skills{position:relative;background:var(--bg);color:var(--ink);padding:15vh 3vw 16vh}
+.skills-grid{display:grid;grid-template-columns:minmax(260px,.72fr) 1.65fr;gap:clamp(24px,4vw,56px);align-items:start}
+.skills-left{position:sticky;top:18vh}
+.skills-head{font-size:clamp(38px,5.4vw,78px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--ink)}
+.skills-head em{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:var(--taupe)}
+.skills-desc{margin-top:22px;font-size:clamp(14px,1.25vw,17px);line-height:1.65;color:var(--mut2);max-width:34ch}
+.skills-list{border-top:1px solid var(--line)}
+.skill-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;border-bottom:1px solid var(--line);border-radius:10px;cursor:default;transition:background .35s cubic-bezier(.16,1,.3,1),color .35s,transform .38s cubic-bezier(.16,1,.3,1),border-color .35s;will-change:transform}
+.skill-row.is-active{background:var(--ink2);color:var(--bg);border-color:transparent;transform:translateX(8px)}
+.skill-meta{min-width:0}
+.skill-meta h3{font-size:clamp(16px,1.55vw,21px);font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.skill-meta p{margin-top:4px;font-size:12px;font-weight:500;color:var(--mut);transition:color .35s}
+.skill-row.is-active .skill-meta p{color:var(--sand)}
+.skill-right{display:flex;align-items:center;flex:0 0 auto}
+.skill-lvl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);transition:color .35s}
+.skill-row.is-active .skill-lvl{color:var(--taupe)}
+@media (max-width:860px){.skills-grid{grid-template-columns:1fr}.skills-left{position:static}}
+/* academic journey */
+#journey{position:relative;background:linear-gradient(180deg,var(--bg) 0%,var(--ink2) 8vh,#131416 26vh,#131416 100%);color:var(--bg);--j-line:#D8D2C6}
+.j-header{padding:8vh 3vw 2vh;opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.j-header.in{opacity:1;transform:none}
+.j-header .moments-eyebrow{margin:0 0 6px}
+.j-header .moments-head{margin:0}
+.j-track{height:600vh;position:relative}
+.j-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1500px;transition:opacity .45s ease}
+.j-helix{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.j-card{position:absolute;left:0;top:0;border-radius:26px;background:var(--bg);color:var(--ink);container-type:inline-size;will-change:transform,opacity;box-shadow:0 18px 46px rgba(0,0,0,.28)}
+.j-in{height:100%;padding:5.5cqw;display:flex;flex-direction:column}
+.j-top{display:flex;justify-content:space-between;align-items:flex-start}
+.j-ic{width:11cqw;height:11cqw;background:#fff;border-radius:3.4cqw;display:grid;place-items:center}
+.j-ic svg{width:5.4cqw;height:5.4cqw;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.j-idx{font-size:2.6cqw;letter-spacing:.14em;font-weight:600;color:var(--mut);margin-top:1.4cqw}
+.j-mid{margin-top:auto}
+.j-card h2{font-size:6.2cqw;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.j-sub{font-size:2.5cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mut);margin-top:.9cqw}
+.j-row{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;margin-top:2.2cqw}
+.j-row p{font-size:3.1cqw;line-height:1.5;color:var(--mut2);max-width:50%}
+.j-num{font-size:13.5cqw;font-weight:800;line-height:.88;letter-spacing:-.03em}
+.j-tl{position:relative;height:3cqw;margin:3.2cqw 1.6cqw 0}
+.j-ln{position:absolute;left:0;right:0;top:50%;height:.8cqw;margin-top:-.4cqw;background:var(--j-line);border-radius:9px}
+.j-ln b{display:block;height:100%;background:var(--ink);border-radius:9px}
+.j-tl s{position:absolute;top:50%;width:3cqw;height:3cqw;margin:-1.5cqw 0 0 -1.5cqw;border-radius:50%;background:var(--ink)}
+.j-tl s.cur{background:var(--bg);border:.7cqw solid var(--ink)}
+.j-tl s.off{background:var(--j-line)}
+.j-yrs{display:flex;justify-content:space-between;font-size:3cqw;color:var(--mut2);margin-top:2cqw}
+.j-tags{display:flex;flex-wrap:wrap;gap:1.8cqw;margin-top:2.6cqw}
+.j-tags span{font-size:3cqw;color:var(--mut2);border:1px solid var(--j-line);border-radius:99px;padding:1.3cqw 3.4cqw}
+.j-spark{position:absolute;left:50%;top:0;width:0;height:0;z-index:5;pointer-events:none;will-change:transform}
+.j-spark b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--bg);box-shadow:0 0 12px 4px rgba(207,197,180,.85),0 0 42px 14px rgba(207,197,180,.35);animation:j-pulse 1.8s ease-in-out infinite}
+.j-spark::before,.j-spark::after{content:"";position:absolute;left:-18px;top:-.5px;width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--bg),transparent);animation:j-spin 6s linear infinite}
+.j-spark::after{transform:rotate(90deg);animation-direction:reverse}
+.j-spark span{position:absolute;left:20px;top:-16px;font-weight:800;font-size:clamp(20px,2.2vw,30px);line-height:1;color:var(--bg);text-shadow:0 2px 14px rgba(0,0,0,.6);white-space:nowrap}
+.j-spark span.pop{animation:j-pop .45s ease-out}
+@keyframes j-pulse{50%{transform:scale(1.35);opacity:.8}}
+@keyframes j-spin{to{transform:rotate(180deg)}}
+@keyframes j-pop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.j-hint{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--sand);pointer-events:none;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.j-header{opacity:1;transform:none}.j-spark b,.j-spark::before,.j-spark::after{animation:none}.j-hint{display:none}}
 .about{margin:12vh 0 0 auto;width:min(380px,100%);font-size:13px;line-height:1.65;color:var(--line)}
 .about p+p{margin-top:16px}
 .about nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -108,23 +167,6 @@ a{color:inherit;text-decoration:none}
  .about{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* projects transition & spiral view */
-#projOverlay{position:fixed;inset:0;z-index:80;background:#131416;pointer-events:none;opacity:0;will-change:clip-path,opacity}
-#projectsView{position:fixed;inset:0;z-index:40;background:#131416;color:var(--bg);display:none;overflow:hidden;user-select:none}
-.proj-top{position:absolute;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top,0px)) 3vw 0}
-.proj-back{display:inline-flex;align-items:center;gap:8px;background:rgba(253,248,243,.08);color:var(--bg);border:1px solid rgba(253,248,243,.16);border-radius:99px;padding:10px 18px;font-family:var(--f);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s}
-.proj-back:hover{background:rgba(253,248,243,.16);transform:translateY(-2px)}
-.proj-count{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
-.helix-stage{position:absolute;inset:0;perspective:1400px;transform-style:preserve-3d;display:grid;place-items:center;pointer-events:none}
-.helix-card{position:absolute;width:min(380px,82vw);height:240px;border-radius:16px;padding:24px 26px;background:#1C1D20;border:1px solid rgba(253,248,243,.12);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:space-between;pointer-events:auto;will-change:transform,opacity;backface-visibility:hidden}
-.helix-card-top{display:flex;align-items:center;justify-content:space-between}
-.helix-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
-.helix-idx{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
-.helix-card h3{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--bg);margin-top:10px}
-.helix-card p{font-size:12.5px;line-height:1.5;color:var(--line);margin-top:8px}
-.helix-foot{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--taupe);border-top:1px solid rgba(253,248,243,.1);padding-top:12px}
-.scroll-hint{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);opacity:0;transition:opacity .5s ease;pointer-events:none}
-.scroll-hint i{display:block;width:1px;height:22px;background:linear-gradient(to bottom,var(--sand),transparent)}
 </style>
 </head>
 <body>
@@ -263,43 +305,73 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </section>
+
+<section id="skills" aria-label="Skills">
+  <div class="skills-grid">
+    <div class="skills-left">
+      <h2 class="skills-head">Always <em>building.</em></h2>
+      <p class="skills-desc">Core languages, AI frameworks, and web technologies I use to ship thoughtful digital products.</p>
+    </div>
+    <div class="skills-list" id="skillsList">
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>Python Programming</h3><p>Scripting · OOP · Data Processing · Automation</p></div>
+        <div class="skill-right"><span class="skill-lvl">Language</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>React.js</h3><p>Components · Hooks · State Management · Interactive UI</p></div>
+        <div class="skill-right"><span class="skill-lvl">Frontend</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>Full Stack Web Development</h3><p>Frontend · REST APIs · Backend Architecture · Databases</p></div>
+        <div class="skill-right"><span class="skill-lvl">Web</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>AI &amp; Deep Learning</h3><p>Neural Networks · PyTorch · TensorFlow · Computer Vision</p></div>
+        <div class="skill-right"><span class="skill-lvl">AI / ML</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>Core CS</h3><p>Data Structures · Algorithms · Operating Systems · DBMS</p></div>
+        <div class="skill-right"><span class="skill-lvl">Foundations</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>DevOps</h3><p>CI/CD · Docker · Git Workflows · Deployment Pipelines</p></div>
+        <div class="skill-right"><span class="skill-lvl">Operations</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>UI/UX</h3><p>Wireframing · Prototyping · Design Systems · Micro-interactions</p></div>
+        <div class="skill-right"><span class="skill-lvl">Design</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>AWS &amp; Cloud Computing</h3><p>EC2 · S3 · Cloud Architecture · Scalable Hosting</p></div>
+        <div class="skill-right"><span class="skill-lvl">Cloud</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>Big Data Analytics</h3><p>Distributed Processing · Pipelines · Large-Scale Datasets</p></div>
+        <div class="skill-right"><span class="skill-lvl">Data</span></div>
+      </div>
+      <div class="skill-row" tabindex="0">
+        <div class="skill-meta"><h3>Data Visualization</h3><p>Dashboards · Exploratory Charts · Storytelling with Data</p></div>
+        <div class="skill-right"><span class="skill-lvl">Analytics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey" aria-label="Academic Journey">
+  <div class="j-header" id="jHeader">
+    <p class="moments-eyebrow">Timeline</p>
+    <h2 class="moments-head">Academic <em>journey.</em></h2>
+  </div>
+  <div class="j-track" id="jTrack">
+    <div class="j-stage" id="jStage">
+      <div class="j-helix" id="jHelix"></div>
+      <div class="j-spark" id="jSpark"><b></b><span id="jYr">2021</span></div>
+      <p class="j-hint" id="jHint">Scroll to explore</p>
+    </div>
+  </div>
+</section>
 </div>
 <button class="up" id="up" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button>
-
-<div id="projOverlay" aria-hidden="true"></div>
-<section id="projectsView" aria-label="Projects spiral showcase">
-  <div class="proj-top">
-    <button class="proj-back" id="projBack" type="button">← Back</button>
-    <span class="proj-count" id="projCount">01 / 06</span>
-  </div>
-  <div class="helix-stage" id="helixStage">
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">Healthcare AI</span><span class="helix-idx">01 / 06</span></div><h3>Clinical Decision Support</h3><p>AI-assisted diagnostic workflow &amp; triage engine built for rapid clinical insights.</p></div>
-      <div class="helix-foot"><span>Python · ML · FastAPI</span><span>2025</span></div>
-    </article>
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">Web Platform</span><span class="helix-idx">02 / 06</span></div><h3>Patient Care Portal</h3><p>Accessible healthcare web platform connecting patients, records, and real-time analytics.</p></div>
-      <div class="helix-foot"><span>React · Node · UI/UX</span><span>2025</span></div>
-    </article>
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">Computer Vision</span><span class="helix-idx">03 / 06</span></div><h3>Adaptive Traffic AI</h3><p>Real-time YOLOv8 vehicle detection and dynamic traffic signal optimization system.</p></div>
-      <div class="helix-foot"><span>OpenCV · YOLOv8</span><span>2025</span></div>
-    </article>
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">Data Science</span><span class="helix-idx">04 / 06</span></div><h3>Predictive Health Analytics</h3><p>Time-series modeling and interactive dashboards for early risk stratification.</p></div>
-      <div class="helix-foot"><span>Pandas · Scikit-Learn</span><span>2024</span></div>
-    </article>
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">Creative Web</span><span class="helix-idx">05 / 06</span></div><h3>Interactive WebGL Portfolio</h3><p>Minimal editorial portfolio with custom OGL cursor ripple physics and scroll choreography.</p></div>
-      <div class="helix-foot"><span>OGL · WebGL · HTML/CSS</span><span>2026</span></div>
-    </article>
-    <article class="helix-card">
-      <div><div class="helix-card-top"><span class="helix-tag">ACM Chapter</span><span class="helix-idx">06 / 06</span></div><h3>KARE ACM Hub</h3><p>Community platform and event hub built for the Kalasalingam ACM Student Chapter.</p></div>
-      <div class="helix-foot"><span>Web · Community</span><span>2025</span></div>
-    </article>
-  </div>
-  <div class="scroll-hint" id="scrollHint"><span>Scroll</span><i></i></div>
-</section>
 
 <script>
 (function(){
@@ -386,102 +458,98 @@ if(cvBtn){cvBtn.addEventListener('click',function(e){if(cvBtn.getAttribute('href
  },{passive:true});
  addEventListener('pointerleave',function(){outer.tx=0;outer.ty=0;inS.tx=0;inS.ty=0;kick()});
 })();
-// view projects charcoal circle reveal & spiral helix
-(function(){
- var btn=$('#viewProjBtn'),overlay=$('#projOverlay'),view=$('#projectsView'),page=$('#page');
- var back=$('#projBack'),stage=$('#helixStage'),hint=$('#scrollHint'),countEl=$('#projCount');
- if(!btn||!overlay||!view||!stage)return;
- var cards=Array.prototype.slice.call(stage.querySelectorAll('.helix-card'));
- var current=0,target=0,raf=0,active=false,entryFade=0;
- function renderHelix(){
-  if(!active)return;
-  current+=(target-current)*0.085;
-  entryFade+=(1-entryFade)*0.085;
-  var rad=Math.min(innerWidth*0.32,380);
-  cards.forEach(function(card,i){
-   var off=i-current;
-   var ang=off*0.58;
-   var x=Math.sin(ang)*rad;
-   var z=(Math.cos(ang)-1)*rad*0.85;
-   var y=off*150;
-   var rotY=-ang*(180/Math.PI)*0.65;
-   var sc=Math.max(0.64,1-Math.abs(off)*0.11);
-   var op=Math.max(0,1-Math.abs(off)*0.34)*entryFade;
-   card.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) rotateY('+rotY.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
-   card.style.opacity=op.toFixed(3);
-   card.style.zIndex=String(Math.round(100-Math.abs(off)*10));
-  });
-  var idx=clamp(Math.round(current),0,cards.length-1)+1;
-  if(countEl)countEl.textContent='0'+idx+' / 0'+cards.length;
-  raf=requestAnimationFrame(renderHelix);
- }
- function openProjects(e){
-  e.preventDefault();
-  if(active)return;
-  var r=btn.getBoundingClientRect();
-  var bx=r.left+r.width/2,by=r.top+r.height/2;
-  var maxR=Math.ceil(Math.hypot(Math.max(bx,innerWidth-bx),Math.max(by,innerHeight-by)))+24;
-  // Hero text fades and drifts up slightly while circle expands
-  tag.style.transition='opacity 450ms ease, transform 500ms ease';
-  tag.style.opacity='0';
-  tag.style.transform='translate(-50%,calc(-50% - 24px))';
-  overlay.style.opacity='1';
-  overlay.style.pointerEvents='auto';
-  var anim=overlay.animate(
-   [{clipPath:'circle(0px at '+bx+'px '+by+'px)'},{clipPath:'circle('+maxR+'px at '+bx+'px '+by+'px)'}],
-   {duration:reduce?10:650,easing:'cubic-bezier(0.42,0,0.58,1)',fill:'forwards'}
-  );
-  anim.onfinish=function(){
-   page.style.display='none';
-   up.style.display='none';
-   view.style.display='block';
-   active=true;
-   // Helix starts slightly lower and rotated back (current = -0.85) and eases to target = 0 over ~500ms
-   current=reduce?0:-0.85;
-   target=0;
-   entryFade=reduce?1:0;
-   hint.style.opacity='0';
-   raf=requestAnimationFrame(renderHelix);
-   overlay.style.opacity='0';
-   overlay.style.pointerEvents='none';
-   anim.cancel();
-   setTimeout(function(){if(active)hint.style.opacity='1'},reduce?0:450);
-  };
- }
- function closeProjects(){
-  if(!active)return;
-  active=false;
-  cancelAnimationFrame(raf);
-  hint.style.opacity='0';
-  view.style.display='none';
-  page.style.display='block';
-  up.style.display='';
-  tag.style.transition='';
-  tick();
- }
- btn.addEventListener('click',openProjects);
- if(back)back.addEventListener('click',closeProjects);
- view.addEventListener('wheel',function(e){
-  if(!active)return;
-  e.preventDefault();
-  target=clamp(target+e.deltaY*0.0028,0,cards.length-1);
- },{passive:false});
- var touchY=0;
- view.addEventListener('touchstart',function(e){touchY=e.touches[0].clientY},{passive:true});
- view.addEventListener('touchmove',function(e){
-  if(!active)return;
-  var dy=touchY-e.touches[0].clientY;
-  touchY=e.touches[0].clientY;
-  target=clamp(target+dy*0.008,0,cards.length-1);
- },{passive:true});
- addEventListener('keydown',function(e){
-  if(!active)return;
-  if(e.key==='ArrowDown'||e.key==='ArrowRight')target=clamp(target+1,0,cards.length-1);
-  else if(e.key==='ArrowUp'||e.key==='ArrowLeft')target=clamp(target-1,0,cards.length-1);
-  else if(e.key==='Escape')closeProjects();
- });
-})();
 tick();
+// skills scroll highlight
+(function(){
+ var list=$('#skillsList');
+ if(!list)return;
+ var rows=$$('#skillsList .skill-row');
+ function updateSkills(){
+  var lr=list.getBoundingClientRect(),vh=innerHeight;
+  if(lr.bottom<0||lr.top>vh){rows.forEach(function(r){r.classList.remove('is-active')});return}
+  var focusY=vh*0.48,best=-1,bestDist=Infinity;
+  rows.forEach(function(r,i){
+   var rr=r.getBoundingClientRect(),cy=rr.top+rr.height/2,d=Math.abs(cy-focusY);
+   if(d<bestDist){bestDist=d;best=i}
+  });
+  rows.forEach(function(r,i){r.classList.toggle('is-active',i===best)});
+ }
+ addEventListener('scroll',updateSkills,{passive:true});
+ addEventListener('resize',updateSkills);
+ updateSkills();
+})();
+// academic journey 3D helix
+(function(){
+ var track=$('#jTrack'),stage=$('#jStage'),helix=$('#jHelix'),spark=$('#jSpark'),yr=$('#jYr'),hint=$('#jHint'),hdr=$('#jHeader');
+ if(!track||!helix)return;
+ var ICON={
+  pencil:'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4Z',
+  book:'M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a2 2 0 01-2-2V5a2 2 0 012-2Z',
+  cap:'M22 10 12 5 2 10l10 5 10-5ZM6 12v5c3 2.5 9 2.5 12 0v-5',
+  dots:'M7 12h10M3 12a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0ZM18 12a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0Z',
+  books:'M4 4h4v16H4ZM10 4h4v16h-4ZM16 5.5l3.8-1 3 15-3.8 1Z',
+  code:'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7ZM2 20c0-3.3 3-6 7-6s7 2.7 7 6M16 4.2a3.5 3.5 0 010 6.6M19 14.3c2 .9 3 2.7 3 5.7'
+ };
+ var ITEMS=[
+  {year:'2021',icon:'pencil',title:'Secondary education',sub:'Oxford Public School',desc:'Board of Secondary Education, AP. Sri Kalahasti, 2021 to 2022.',num:'95%'},
+  {year:'2022',icon:'book',title:'High school',sub:'Narayana Junior College',desc:'Board of Intermediate Education, AP. Maths, Physics, Chemistry, 2022 to 2024.',num:'96.7%'},
+  {year:'2024',icon:'cap',title:'B.Tech, AI and DS',sub:'Kalasalingam University',desc:'Gold Medalist, Dept. of Artificial Intelligence and Data Science.',num:'9.67'},
+  {year:'2024–28',icon:'dots',title:'University timeline',sub:'Aug 2024 to Jul 2028',kind:'timeline'},
+  {year:'2024–28',icon:'books',title:'Key coursework',sub:'Subjects studied',kind:'tags',tags:['Deep learning','Big data','DSA','Operating systems']},
+  {year:'2025',icon:'code',title:'ACM web developer',sub:'Aug 2025 to Jul 2026',desc:'Built the chapter site and event pages in React.js.',num:'400+'},
+  {year:'Now',icon:'users',title:'ACM Student Chapter',sub:'Secretary, Aug 2026 to now',desc:'Onboarding new members and coordinating chapter events.',num:'Lead'}
+ ];
+ var STEP=60,R,DY,CW,CH;
+ function body(it){
+  if(it.kind==='timeline')return'<div class="j-tl"><i class="j-ln"><b style="width:66.7%"></b></i><s style="left:0"></s><s style="left:33.3%"></s><s class="cur" style="left:66.7%"></s><s class="off" style="left:100%"></s></div><div class="j-yrs"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span></div>';
+  if(it.kind==='tags')return'<div class="j-tags">'+it.tags.map(function(t){return'<span>'+t+'</span>'}).join('')+'</div>';
+  return'<div class="j-row"><p>'+it.desc+'</p><div class="j-num">'+it.num+'</div></div>';
+ }
+ var cards=ITEMS.map(function(it,i){
+  var el=document.createElement('div');
+  el.className='j-card';
+  el.innerHTML='<div class="j-in"><div class="j-top"><div class="j-ic"><svg viewBox="0 0 24 24"><path d="'+ICON[it.icon]+'"/></svg></div><div class="j-idx">'+String(i+1).padStart(2,'0')+' / '+String(ITEMS.length).padStart(2,'0')+'</div></div><div class="j-mid"><h2>'+it.title+'</h2><div class="j-sub">'+it.sub+'</div>'+body(it)+'</div></div>';
+  helix.appendChild(el);
+  return el;
+ });
+ function layout(){
+  var vw=innerWidth,vh=innerHeight,small=vw<700;
+  CW=small?vw*.74:Math.min(vw*.36,540);
+  CH=Math.min(CW*.58,vh*.66);
+  R=small?vw*.66:Math.min(vw*.38,620);
+  DY=vh*(small?.2:.22);
+  cards.forEach(function(el,i){
+   el.style.width=CW+'px';el.style.height=CH+'px';
+   el.style.marginLeft=-CW/2+'px';el.style.marginTop=-CH/2+'px';
+   el.style.transform='translateY('+(i*DY)+'px) rotateY('+(i*STEP)+'deg) translateZ('+R+'px)';
+  });
+ }
+ var target=0,current=0,last=0,shown=0;
+ function readScroll(){
+  var r=track.getBoundingClientRect(),max=track.offsetHeight-innerHeight;
+  target=max>0?clamp(-r.top/max,0,1):0;
+  if(hdr&&r.top<innerHeight*.92)hdr.classList.add('in');
+  if(stage){var fadeIn=clamp((innerHeight-r.top)/(innerHeight*.45),0,1);stage.style.opacity=reduce?1:(0.25+0.75*fadeIn).toFixed(3)}
+ }
+ function render(t){
+  var dt=Math.min(.05,((t||last)-last)/1000);last=t||last;
+  current=reduce?target:current+(target-current)*(1-Math.exp(-dt*3.6));
+  var pos=current*(cards.length-1);
+  helix.style.transform='translateY('+(-pos*DY)+'px) translateZ('+(-R)+'px) rotateY('+(-pos*STEP)+'deg)';
+  cards.forEach(function(el,i){el.style.opacity=Math.max(.2,1-Math.abs(i-pos)*.32).toFixed(3)});
+  var prog=pos/(cards.length-1),top=innerHeight*.08,H=innerHeight*.84;
+  spark.style.transform='translate3d(0,'+(top+prog*H)+'px,0)';
+  var idx=Math.round(pos);
+  if(idx!==shown){shown=idx;yr.textContent=ITEMS[idx].year;yr.classList.remove('pop');void yr.offsetWidth;yr.classList.add('pop')}
+  if(hint)hint.style.opacity=current>.02?0:1;
+  requestAnimationFrame(render);
+ }
+ addEventListener('scroll',readScroll,{passive:true});
+ addEventListener('resize',function(){layout();readScroll()});
+ layout();readScroll();current=target;
+ requestAnimationFrame(render);
+})();
 if(document.readyState==='complete')intro();else addEventListener('load',intro);
 })();
 </script>
