@@ -1,6 +1,6 @@
 #projects {
   position: relative;
-  background: #131416;
+  background: var(--ink2);
 }
 
 .rw-shell {
