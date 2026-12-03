@@ -139,6 +139,7 @@ export function initReelWall(stage) {
   let last = performance.now();
   let unit = 1;
   let hasPlayed = false;
+  let isVisible = false;
 
   const resize = () => {
     const w = stage.clientWidth || window.innerWidth;
@@ -212,7 +213,11 @@ export function initReelWall(stage) {
     }
 
     render();
-    raf = requestAnimationFrame(tick);
+    if (isVisible) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+    }
   };
 
   const clearFocus = () => {
@@ -335,17 +340,26 @@ export function initReelWall(stage) {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      if (entries.some((entry) => entry.isIntersecting) && !hasPlayed) {
-        hasPlayed = true;
-        play();
+      isVisible = entries.some((entry) => entry.isIntersecting);
+      if (isVisible) {
+        if (!hasPlayed) {
+          hasPlayed = true;
+          play();
+        }
+        if (!raf) {
+          last = performance.now();
+          raf = requestAnimationFrame(tick);
+        }
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
       }
     },
-    { threshold: 0.25 }
+    { threshold: 0.05 }
   );
   observer.observe(stage);
 
   resize();
-  raf = requestAnimationFrame(tick);
 
   window.addEventListener('resize', resize);
   stage.addEventListener('wheel', onWheel, { passive: false });

@@ -124,9 +124,9 @@ const hexToRGB = (hex) => {
   const full =
     clean.length === 3
       ? clean
-          .split('')
-          .map((c) => c + c)
-          .join('')
+        .split('')
+        .map((c) => c + c)
+        .join('')
       : clean;
   const n = parseInt(full, 16);
   if (Number.isNaN(n)) return [1, 1, 1];
@@ -354,6 +354,17 @@ export function initRippleDistortion(container, options = {}) {
   let previousX = 0;
   let previousY = 0;
 
+  let raf = 0;
+  let previousTime = 0;
+  let needsClear = false;
+
+  const kick = () => {
+    if (!raf) {
+      previousTime = 0;
+      raf = requestAnimationFrame(loop);
+    }
+  };
+
   const onMove = (event) => {
     if (!config.enabled || config.trigger === 'click') return;
     const point = localPoint(event.clientX, event.clientY);
@@ -364,6 +375,8 @@ export function initRippleDistortion(container, options = {}) {
       setNewWave(point[0], point[1], 1, rgb);
       previousX = point[0];
       previousY = point[1];
+      needsClear = true;
+      kick();
     }
   };
 
@@ -373,20 +386,18 @@ export function initRippleDistortion(container, options = {}) {
     if (!point) return;
     const rgb = sampleColorAt(event.clientX, event.clientY);
     setNewWave(point[0], point[1], Math.max(1, config.clickStrength), rgb);
+    needsClear = true;
+    kick();
   };
 
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('pointerdown', onDown, { passive: true });
-
-  let raf = 0;
-  let previousTime = 0;
 
   const loop = (now) => {
     if (resizePending) {
       resizePending = false;
       resize();
     }
-    raf = requestAnimationFrame(loop);
 
     const delta = previousTime ? Math.min(0.05, (now - previousTime) / 1000) : 0;
     previousTime = now;
@@ -424,7 +435,12 @@ export function initRippleDistortion(container, options = {}) {
     }
 
     if (!hasActiveWave) {
-      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (needsClear) {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        needsClear = false;
+      }
+      raf = 0;
+      previousTime = 0;
       return;
     }
 
@@ -435,9 +451,8 @@ export function initRippleDistortion(container, options = {}) {
 
     renderer.render({ scene: waveMesh, target: displacementTarget, clear: true });
     renderer.render({ scene: compositeMesh, clear: true });
+    raf = requestAnimationFrame(loop);
   };
-
-  raf = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(raf);
@@ -449,3 +464,4 @@ export function initRippleDistortion(container, options = {}) {
     if (ext) ext.loseContext();
   };
 }
+
